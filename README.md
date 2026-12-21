@@ -116,11 +116,11 @@ Runs on **Windows, macOS and Ubuntu/Linux**. Pure Python standard library, no de
 
 [PROVIDERS.md](PROVIDERS.md) has per-provider details (files read, endpoints, quirks), plus the two known subscriptions that aren't built in yet. Anything else can be added today with a [custom command](#custom-providers), and native support is welcome as a [contribution](CONTRIBUTING.md).
 
-The providers added in 2.6 were built against the vendors' documented response shapes (largely from CodexBar's research) and are marked **new**: if one shows an error with a login you know is good, please [open an issue](https://github.com/chrisdelrey/ai_subusage/issues) with the `--once --json` output, tokens removed.
+The providers added in 2.6 were built against the vendors' documented response shapes (largely from CodexBar's research) and are marked **new**: if one shows an error with a login you know is good, please [open an issue](https://github.com/delrey-studio/ai_subusage/issues) with the `--once --json` output, tokens removed.
 
 ## Install
 
-**Windows, easiest:** download `SubUsage-X.Y.Z.msi` (or the portable `.exe`) from the [latest release](https://github.com/chrisdelrey/ai_subusage/releases/latest) and run it. It installs for your user only, without admin rights, and needs no Python. The build isn't code-signed yet, so Windows SmartScreen may say "Windows protected your PC": click **More info**, then **Run anyway**.
+**Windows, easiest:** download `SubUsage-X.Y.Z.msi` (or the portable `.exe`) from the [latest release](https://github.com/delrey-studio/ai_subusage/releases/latest) and run it. It installs for your user only, without admin rights, and needs no Python. The build isn't code-signed yet, so Windows SmartScreen may say "Windows protected your PC": click **More info**, then **Run anyway**.
 
 Everywhere else, or to run from source:
 
@@ -136,14 +136,14 @@ Everywhere else, or to run from source:
 ### 2. Get SubUsage
 
 ```bash
-git clone https://github.com/chrisdelrey/ai_subusage.git
+git clone https://github.com/delrey-studio/ai_subusage.git
 cd ai_subusage
 ```
 
 Or install it as a command with [pipx](https://pipx.pypa.io/):
 
 ```bash
-pipx install git+https://github.com/chrisdelrey/ai_subusage.git
+pipx install git+https://github.com/delrey-studio/ai_subusage.git
 subusage            # run it
 ```
 
@@ -294,7 +294,7 @@ The version and build show in **⚙ Settings → About & updates**. Build means 
 | Installed with | Update does |
 |---|---|
 | `git clone` | `git pull --ff-only` (refuses if you have local changes) |
-| pip / pipx | `pip install --upgrade git+https://github.com/chrisdelrey/ai_subusage.git@<tag>` |
+| pip / pipx | `pip install --upgrade git+https://github.com/delrey-studio/ai_subusage.git@<tag>` |
 | Downloaded zip | Downloads the release zip from GitHub and replaces the program files. Your settings live elsewhere and are kept. |
 
 **Release notes come with every update.** Before you update, **What's new** shows the notes for every version since yours. After the restart, a **What's new** window appears once, including after a `git pull` or pip upgrade. All notes are in [CHANGELOG.md](CHANGELOG.md).
@@ -394,7 +394,7 @@ Logs are in the same folder as the config file (`widget.log`).
 
 Most vendors don't publish an API for subscription usage. SubUsage uses the same internal endpoints the vendors' own tools use: Claude Code's `/usage`, Codex's `/status`, Copilot's IDE plugin, Gemini CLI's quota API, and so on. That means:
 
-- **Any provider can break** when a vendor changes something. The others keep working, and the broken one shows a warning. Please [open an issue](https://github.com/chrisdelrey/ai_subusage/issues) with the `--once --json` output, with tokens removed.
+- **Any provider can break** when a vendor changes something. The others keep working, and the broken one shows a warning. Please [open an issue](https://github.com/delrey-studio/ai_subusage/issues) with the `--once --json` output, with tokens removed.
 - **The numbers are the vendor's.** SubUsage displays what the endpoint reports and doesn't estimate anything.
 - **Per-surface splits aren't available.** For example, Claude's limits are shared across claude.ai, Desktop and Claude Code, and the endpoint reports only the combined total.
 

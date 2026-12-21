@@ -11,7 +11,7 @@
 
     <Icon Id="SubUsageIcon" SourceFile="$(IconPath)" />
     <Property Id="ARPPRODUCTICON" Value="SubUsageIcon" />
-    <Property Id="ARPURLINFOABOUT" Value="https://github.com/chrisdelrey/ai_subusage" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/delrey-studio/ai_subusage" />
 
     <StandardDirectory Id="LocalAppDataFolder">
       <Directory Id="ProgramsDir" Name="Programs">

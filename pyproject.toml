@@ -23,8 +23,8 @@ classifiers = [
 dependencies = []
 
 [project.urls]
-Homepage = "https://github.com/chrisdelrey/ai_subusage"
-Issues = "https://github.com/chrisdelrey/ai_subusage/issues"
+Homepage = "https://github.com/delrey-studio/ai_subusage"
+Issues = "https://github.com/delrey-studio/ai_subusage/issues"
 
 [project.scripts]
 subusage = "subusage.__main__:main"

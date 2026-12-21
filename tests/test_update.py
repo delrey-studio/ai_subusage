@@ -94,7 +94,7 @@ class CheckTests(unittest.TestCase):
                 update.check()
 
 
-def make_zip(version: str, top: str = "chrisdelrey-ai_subusage-abc123") -> bytes:
+def make_zip(version: str, top: str = "delrey-studio-ai_subusage-abc123") -> bytes:
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w") as z:
         z.writestr(f"{top}/subusage/__init__.py", f'__version__ = "{version}"\n')

@@ -145,8 +145,22 @@ class Widget:
         self.root.attributes("-topmost", bool(self.cfg.get("always_on_top", True)))
         self.root.lift()
         self.visible = True
+        self._keep_on_screen()
         self._sync_tray_menu()
         self._vals = None  # refresh numbers that changed while hidden
+
+    def _keep_on_screen(self) -> None:
+        """Bring the widget back if the monitor it was on went away (undocked, unplugged). The saved spot
+        is kept, so the next start puts it back there when that monitor is connected again."""
+        try:
+            self.root.update_idletasks()
+            spot = screen.rescue(self.root, self.root.winfo_x(), self.root.winfo_y(),
+                                 self.root.winfo_width(), self.root.winfo_height())
+        except tk.TclError:
+            return
+        if spot:
+            log(f"widget was off every monitor at {self.root.winfo_x()},{self.root.winfo_y()}; moved to {spot}")
+            self.root.geometry(f"+{spot[0]}+{spot[1]}")
 
     def toggle_widget(self) -> None:
         self.hide_widget() if self.visible else self.show_widget()
@@ -603,6 +617,9 @@ class Widget:
     # collapsed, a limit hidden, view switched...), and then the new layout is assembled off-screen first.
     def _tick(self) -> None:
         self.render()
+        self._ticks = getattr(self, "_ticks", 0) + 1
+        if self.visible and self._ticks % 5 == 0:  # a monitor can go away while it's shown
+            self._keep_on_screen()
         self._timers["tick"] = self.root.after(1000, self._tick)
 
     def _snap(self, p: Provider) -> Snapshot:
