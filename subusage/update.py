@@ -28,7 +28,7 @@ from typing import Optional
 from . import __version__
 from .core import NO_WINDOW, UA, HttpError, ProviderError, http_json, log, run_cmd, which
 
-REPO = "chrisdelrey/ai_subusage"
+REPO = "delrey-studio/ai_subusage"
 API = f"https://api.github.com/repos/{REPO}"
 REPO_URL = f"https://github.com/{REPO}"
 TOP_LEVEL_FILES = ("subusage.pyw", "README.md", "LICENSE", "PROVIDERS.md", "CONTRIBUTING.md", "pyproject.toml")

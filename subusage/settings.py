@@ -464,7 +464,7 @@ class SettingsDialog:
         button(links, "Browser session how-to", lambda: info_dialog(self.top, "Browser sessions", COOKIE_HELP),
                subtle=True).pack(side="left", padx=(8, 0))
         button(links, "Request / contribute a provider",
-               lambda: webbrowser.open("https://github.com/chrisdelrey/ai_subusage/blob/main/CONTRIBUTING.md"),
+               lambda: webbrowser.open("https://github.com/delrey-studio/ai_subusage/blob/main/CONTRIBUTING.md"),
                subtle=True).pack(side="left", padx=(8, 0))
 
     def _build_display(self) -> None:

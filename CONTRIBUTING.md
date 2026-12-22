@@ -13,7 +13,7 @@ Thanks for helping! The most valuable contributions are **new providers** and **
 ## Dev setup
 
 ```bash
-git clone https://github.com/chrisdelrey/ai_subusage.git
+git clone https://github.com/delrey-studio/ai_subusage.git
 cd ai_subusage
 python3 -m subusage --demo                       # see the UI
 python3 -m unittest discover -s tests -t .       # run the tests (UI tests skip without a display)

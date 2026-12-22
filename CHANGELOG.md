@@ -3,6 +3,10 @@
 Every release has notes here; the release workflow publishes them, and the widget shows them before
 you update ("What's new") and once after it restarts.
 
+## 2.7.3
+- **The widget comes back after you undock.** If the monitor the widget was on goes away (laptop undocked, monitor unplugged), Show widget now brings it onto a monitor you still have, and a widget that was showing when the monitor went away moves over within a few seconds. Before, it stayed at the old monitor's coordinates and never appeared. Your saved spot is kept, so it returns there the next time it starts with that monitor connected.
+- **SubUsage moved to [delrey-studio/ai_subusage](https://github.com/delrey-studio/ai_subusage).** Update checks, downloads and links now use the new address. Older versions keep working through GitHub's redirect.
+
 ## 2.7.2
 - **Windows app: Update now works.** It downloads the new release's installer and runs it; the installer upgrades SubUsage in place and starts the new version. Before, it failed with "unrecognized arguments: -m pip install…". If you're on 2.7.0 or 2.7.1 of the Windows app, download this one installer by hand from the releases page; after that, updates are one click.
 

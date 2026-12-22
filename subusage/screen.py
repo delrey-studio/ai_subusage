@@ -13,7 +13,7 @@ from __future__ import annotations
 
 from typing import Optional
 
-from .core import IS_WIN
+from .core import IS_MAC, IS_WIN
 
 Rect = tuple[int, int, int, int]  # left, top, right, bottom
 
@@ -71,6 +71,34 @@ def on_screen(tkwidget, x: int, y: int) -> bool:
             return True
     sw, sh = tkwidget.winfo_screenwidth(), tkwidget.winfo_screenheight()
     return 0 <= x < sw - 40 and 0 <= y < sh - 40
+
+
+def rescue(tkwidget, x: int, y: int, w: int, h: int) -> Optional[tuple[int, int]]:
+    """Where to move a w×h window at (x, y) that is no longer on any monitor (its monitor was unplugged
+    or the laptop was undocked), or None if it's still visible.
+
+    The widget is a borderless (overrideredirect) window, and Windows only moves ordinary windows off a
+    monitor that goes away; a hidden (withdrawn) window isn't moved either. Without this, Show widget
+    brings it back at coordinates no monitor covers. macOS gives no reliable monitor list here, so it's
+    left alone there."""
+    if IS_MAC:
+        return None
+    x, y, w, h = int(x), int(y), max(1, int(w)), max(1, int(h))
+    probes = [(x + min(w, 40) // 2, y + min(h, 20) // 2), (x + w // 2, y + h // 2)]
+    if IS_WIN:
+        hits = [_win_monitor(px, py, nearest=False) for px, py in probes]
+        if any(hits):
+            return None
+        area = _win_monitor(x + w // 2, y + h // 2, nearest=True)
+        if not area or area[2] <= area[0] or area[3] <= area[1]:
+            area = (0, 0, tkwidget.winfo_screenwidth(), tkwidget.winfo_screenheight())
+    else:  # X11: the "screen" is the whole virtual desktop
+        sw, sh = tkwidget.winfo_screenwidth(), tkwidget.winfo_screenheight()
+        if any(0 <= px < sw and 0 <= py < sh for px, py in probes):
+            return None
+        area = (0, 0, sw, sh)
+    nx, ny = fit(area, x, y, w, h, margin=24)
+    return (nx, ny) if (nx, ny) != (x, y) else None
 
 
 def fit(area: Rect, x: int, y: int, w: int, h: int, margin: int = 8) -> tuple[int, int]:

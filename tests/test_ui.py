@@ -373,6 +373,15 @@ class UiSmokeTests(HomeTestCase):
                 w._poll_events()
                 self.assertTrue(w.visible)
 
+                w.hide_widget()                                     # its monitor goes away while hidden
+                w.root.geometry(f"+{w.root.winfo_screenwidth() + 2000}+100")
+                self.pump(w.root)
+                t.events.put("toggle")
+                w._poll_events()
+                self.pump(w.root)
+                if sys.platform != "darwin":                        # macOS has no reliable monitor list here
+                    self.assertLess(w.root.winfo_x() + w.root.winfo_width(), w.root.winfo_screenwidth())
+
                 w.providers = core.build_providers({"providers": [{"type": "claude", "name": "Claude"}]})
                 w.providers[0].snapshot = Snapshot(windows=[UsageWindow("Weekly", 93, time.time() + 3600, 604800)],
                                                    fetched_at=time.time())

@@ -66,6 +66,37 @@ class PlacementTests(unittest.TestCase):
             self.assertEqual(screen.work_area(FakeTk(), 10, 100), (0, 0, 1920, 1080))
 
 
+class RescueTests(unittest.TestCase):
+    """A borderless widget left on a monitor that went away (undocked) is moved onto one that's there."""
+
+    def test_windows_still_on_a_monitor(self):
+        with mock.patch.object(screen, "IS_WIN", True), mock.patch.object(screen, "IS_MAC", False), \
+                mock.patch.object(screen, "_win_monitor", return_value=(2560, 0, 5120, 1400)):
+            self.assertIsNone(screen.rescue(FakeTk(), 4000, 100, 300, 200))
+
+    def test_windows_monitor_unplugged(self):
+        def mon(x, y, nearest=True):
+            return (0, 0, 1920, 1040) if nearest else None  # only the laptop screen is left
+        with mock.patch.object(screen, "IS_WIN", True), mock.patch.object(screen, "IS_MAC", False), \
+                mock.patch.object(screen, "_win_monitor", side_effect=mon):
+            x, y = screen.rescue(FakeTk(), 4000, 100, 300, 200)
+        self.assertEqual((x, y), (1920 - 300 - 24, 100))
+
+    def test_windows_monitor_api_fails(self):
+        with mock.patch.object(screen, "IS_WIN", True), mock.patch.object(screen, "IS_MAC", False), \
+                mock.patch.object(screen, "_win_monitor", return_value=None):
+            self.assertEqual(screen.rescue(FakeTk(), -3000, -900, 300, 200), (24, 24))
+
+    def test_x11_virtual_desktop(self):
+        with mock.patch.object(screen, "IS_WIN", False), mock.patch.object(screen, "IS_MAC", False):
+            self.assertIsNone(screen.rescue(FakeTk(3840, 1080), 2500, 100, 300, 200))
+            self.assertEqual(screen.rescue(FakeTk(), 2500, 100, 300, 200), (1920 - 300 - 24, 100))
+
+    def test_mac_left_alone(self):
+        with mock.patch.object(screen, "IS_WIN", False), mock.patch.object(screen, "IS_MAC", True):
+            self.assertIsNone(screen.rescue(FakeTk(), 5000, 5000, 300, 200))
+
+
 class PaceAndClockTests(unittest.TestCase):
     def test_pace_pct(self):
         now = time.time()
